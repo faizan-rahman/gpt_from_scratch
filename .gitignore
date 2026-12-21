@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# GPT project artifacts
+*.pyc
+.ipynb_checkpoints/
+data/shakespeare.txt
+data/*.bin
+data/*.npy
+checkpoints/

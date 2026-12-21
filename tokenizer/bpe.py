@@ -1,9 +1,11 @@
+
 import json
 
 
 class BPETokenizer:
 
     def __init__(self):
+
         self.merges = {}
 
         self.vocab = {
@@ -18,15 +20,17 @@ class BPETokenizer:
         counts = {}
 
         for pair in zip(ids, ids[1:]):
+
             counts[pair] = counts.get(pair, 0) + 1
 
         return counts
 
     @staticmethod
     def merge(ids, pair, new_id):
-        """Replace non-overlapping occurrences of a pair."""
+        """Merge non-overlapping occurrences of a pair."""
 
         new_ids = []
+
         i = 0
 
         while i < len(ids):
@@ -36,21 +40,26 @@ class BPETokenizer:
                 and ids[i] == pair[0]
                 and ids[i + 1] == pair[1]
             ):
+
                 new_ids.append(new_id)
+
                 i += 2
 
             else:
+
                 new_ids.append(ids[i])
+
                 i += 1
 
         return new_ids
 
     def train(self, text, vocab_size, verbose=False):
-        """Learn BPE merge rules from training text."""
+        """Learn BPE merge rules."""
 
         if vocab_size < 256:
+
             raise ValueError(
-                "Vocabulary must have at least 256 tokens."
+                "Vocabulary size must be at least 256."
             )
 
         ids = list(text.encode("utf-8"))
@@ -85,6 +94,7 @@ class BPETokenizer:
             )
 
             if verbose:
+
                 print(
                     f"Merge {i + 1}/{num_merges}: "
                     f"{pair} -> {new_id}"
@@ -109,17 +119,20 @@ class BPETokenizer:
             if pair not in self.merges:
                 break
 
-            new_id = self.merges[pair]
-
-            ids = self.merge(ids, pair, new_id)
+            ids = self.merge(
+                ids,
+                pair,
+                self.merges[pair]
+            )
 
         return ids
 
     def decode(self, ids):
-        """Convert ordinary token IDs back into text."""
+        """Convert ordinary token IDs into text."""
 
         text_bytes = b"".join(
-            self.vocab[idx] for idx in ids
+            self.vocab[idx]
+            for idx in ids
         )
 
         return text_bytes.decode(
@@ -129,18 +142,22 @@ class BPETokenizer:
 
     @property
     def vocab_size(self):
+
         return len(self.vocab)
 
     @property
     def bos_id(self):
+
         return self.vocab_size
 
     @property
     def eos_id(self):
+
         return self.vocab_size + 1
 
     @property
     def model_vocab_size(self):
+
         return self.vocab_size + 2
 
     def encode_document(
@@ -149,7 +166,6 @@ class BPETokenizer:
         add_bos=True,
         add_eos=True
     ):
-        """Encode text with optional special tokens."""
 
         ids = self.encode(text)
 
@@ -162,7 +178,6 @@ class BPETokenizer:
         return ids
 
     def decode_document(self, ids):
-        """Decode text while removing BOS and EOS."""
 
         special_ids = {
             self.bos_id,
@@ -178,7 +193,7 @@ class BPETokenizer:
 
 
 def save_tokenizer(tokenizer, path):
-    """Save learned merge rules to a JSON file."""
+    """Save learned merge rules."""
 
     data = {
         "version": 1,
@@ -191,13 +206,15 @@ def save_tokenizer(tokenizer, path):
     }
 
     with open(path, "w", encoding="utf-8") as f:
+
         json.dump(data, f, indent=2)
 
 
 def load_tokenizer(path):
-    """Reconstruct a tokenizer from a JSON file."""
+    """Reconstruct a trained tokenizer."""
 
     with open(path, "r", encoding="utf-8") as f:
+
         data = json.load(f)
 
     tokenizer = BPETokenizer()

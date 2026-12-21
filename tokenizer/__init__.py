@@ -1,7 +1,12 @@
-from .bpe import BPETokenizer, load_tokenizer, save_tokenizer
+
+from .bpe import (
+    BPETokenizer,
+    save_tokenizer,
+    load_tokenizer
+)
 
 __all__ = [
     "BPETokenizer",
-    "load_tokenizer",
     "save_tokenizer",
+    "load_tokenizer"
 ]

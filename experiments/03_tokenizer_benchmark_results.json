@@ -1,0 +1,110 @@
+{
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64"
+  },
+  "configuration": {
+    "train_characters": 50000,
+    "validation_characters": 5000,
+    "iterations": 5
+  },
+  "saved_tokenizer": {
+    "vocab_size": 512,
+    "input_bytes": 5000,
+    "num_tokens": 2655,
+    "bytes_per_token": 1.8832391713747645,
+    "encode_time_ms": 316.5792830004648,
+    "decode_time_ms": 0.26216399965051096,
+    "encode_tokens_per_second": 8386.524774573143,
+    "decode_tokens_per_second": 10127248.60598466,
+    "encode_bytes_per_second": 15793.831967181059,
+    "decode_bytes_per_second": 19072031.27304079
+  },
+  "vocabulary_experiment": [
+    {
+      "vocab_size": 256,
+      "input_bytes": 5000,
+      "num_tokens": 5000,
+      "bytes_per_token": 1.0,
+      "encode_time_ms": 0.8919030005927198,
+      "decode_time_ms": 0.29709600039495854,
+      "encode_tokens_per_second": 5605990.782268047,
+      "decode_tokens_per_second": 16829576.949380048,
+      "encode_bytes_per_second": 5605990.782268047,
+      "decode_bytes_per_second": 16829576.949380048,
+      "requested_vocab_size": 256,
+      "training_time_seconds": 0.00020743200002470985
+    },
+    {
+      "vocab_size": 300,
+      "input_bytes": 5000,
+      "num_tokens": 3562,
+      "bytes_per_token": 1.403705783267827,
+      "encode_time_ms": 67.81006199980766,
+      "decode_time_ms": 0.30341000001499197,
+      "encode_tokens_per_second": 52529.07746950745,
+      "decode_tokens_per_second": 11739889.917352743,
+      "encode_bytes_per_second": 73735.36983367133,
+      "decode_bytes_per_second": 16479351.371915698,
+      "requested_vocab_size": 300,
+      "training_time_seconds": 0.6760603849998006
+    },
+    {
+      "vocab_size": 400,
+      "input_bytes": 5000,
+      "num_tokens": 2924,
+      "bytes_per_token": 1.7099863201094392,
+      "encode_time_ms": 377.0026480005981,
+      "decode_time_ms": 0.4433919993971358,
+      "encode_tokens_per_second": 7755.913693198678,
+      "decode_tokens_per_second": 6594616.059774777,
+      "encode_bytes_per_second": 13262.506315319215,
+      "decode_bytes_per_second": 11276703.24858888,
+      "requested_vocab_size": 400,
+      "training_time_seconds": 1.952395776999765
+    },
+    {
+      "vocab_size": 512,
+      "input_bytes": 5000,
+      "num_tokens": 2669,
+      "bytes_per_token": 1.8733608092918697,
+      "encode_time_ms": 306.87369000042963,
+      "decode_time_ms": 0.27652100015984615,
+      "encode_tokens_per_second": 8697.389469902953,
+      "decode_tokens_per_second": 9652069.81913545,
+      "encode_bytes_per_second": 16293.348576063981,
+      "decode_bytes_per_second": 18081809.327717215,
+      "requested_vocab_size": 512,
+      "training_time_seconds": 4.018375320999439
+    },
+    {
+      "vocab_size": 768,
+      "input_bytes": 5000,
+      "num_tokens": 2353,
+      "bytes_per_token": 2.124946876328092,
+      "encode_time_ms": 578.4510019993832,
+      "decode_time_ms": 0.2827500002240413,
+      "encode_tokens_per_second": 4067.760262955702,
+      "decode_tokens_per_second": 8321839.073865834,
+      "encode_bytes_per_second": 8643.774464419255,
+      "decode_bytes_per_second": 17683465.945316263,
+      "requested_vocab_size": 768,
+      "training_time_seconds": 5.824870878000183
+    },
+    {
+      "vocab_size": 1024,
+      "input_bytes": 5000,
+      "num_tokens": 2210,
+      "bytes_per_token": 2.262443438914027,
+      "encode_time_ms": 808.9472040001056,
+      "decode_time_ms": 0.2859030000763596,
+      "encode_tokens_per_second": 2731.9459033567678,
+      "decode_tokens_per_second": 7729894.402681149,
+      "encode_bytes_per_second": 6180.873084517574,
+      "decode_bytes_per_second": 17488448.874844227,
+      "requested_vocab_size": 1024,
+      "training_time_seconds": 8.288924739999857
+    }
+  ]
+}
